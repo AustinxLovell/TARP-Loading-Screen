@@ -1,0 +1,98 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>The Academy RolePlay</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Connection Text -->
+  <div class="connection-text" id="connectionText">
+    Welcome to The Academy RolePlay
+  </div>
+
+  <!-- YouTube Video -->
+  <div class="video-container">
+    <iframe
+      src="https://www.youtube.com/embed/-4ErFAfA7vM?autoplay=1&mute=1&controls=0&loop=1&playlist=-4ErFAfA7vM&modestbranding=1&rel=0&playsinline=1&fs=0&disablekb=1"
+      title="Background Video"
+      allow="autoplay; encrypted-media; picture-in-picture"
+      referrerpolicy="strict-origin-when-cross-origin">
+    </iframe>
+  </div>
+
+  <!-- Loading Bar -->
+  <div class="loading-bar">
+    <div class="progress"></div>
+  </div>
+
+  <!-- Volume Controls -->
+  <div class="volume-controls">
+    <button id="muteBtn">Mute</button>
+    <input type="range" id="volumeSlider" min="0" max="100" value="50">
+  </div>
+
+  <!-- Background Music -->
+  <audio id="bgMusic" autoplay loop>
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    // --- Loading Bar Animation ---
+    const progress = document.querySelector(".progress");
+    let width = 0;
+    const interval = setInterval(() => {
+      if (width >= 100) clearInterval(interval);
+      else {
+        width++;
+        progress.style.width = width + "%";
+      }
+    }, 100);
+
+    // --- Volume & Mute Controls ---
+    const audio = document.getElementById("bgMusic");
+    const muteBtn = document.getElementById("muteBtn");
+    const volumeSlider = document.getElementById("volumeSlider");
+
+    audio.volume = 0.5;
+
+    muteBtn.addEventListener("click", () => {
+      audio.muted = !audio.muted;
+      muteBtn.textContent = audio.muted ? "Unmute" : "Mute";
+    });
+
+    volumeSlider.addEventListener("input", (e) => {
+      const vol = e.target.value / 100;
+      audio.volume = vol;
+      if (vol > 0) {
+        audio.muted = false;
+        muteBtn.textContent = "Mute";
+      }
+    });
+
+    // --- Rotating Connection Text ---
+    const connectionText = document.getElementById("connectionText");
+    const messages = [
+      "You are loved!",
+      "Check out our VIP store: https://theacademyroleplay.tebex.io/"
+    ];
+
+    let index = 0;
+    setInterval(() => {
+      connectionText.style.opacity = 0; // fade out
+      setTimeout(() => {
+        index = (index + 1) % messages.length;
+        connectionText.textContent = messages[index];
+        connectionText.style.opacity = 1; // fade in
+      }, 1000); // matches the CSS transition time
+    }, 3000); // change every 3 seconds
+  </script>
+</body>
+</html>
+
+
+
+
+
+
